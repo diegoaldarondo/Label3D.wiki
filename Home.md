@@ -3,10 +3,10 @@
 This wiki is the main source of documentation for `Label3D` users and developers. 
 
 # Quick Navigation
-| *About* | *Setup* | *Documentation* |
-|:-:|:-:|:-:|
-| [[https://github.com/diegoaldarondo/Label3D/blob/master/common/help.png]]  | [[https://github.com/diegoaldarondo/Label3D/blob/master/common/tools.png]]  | [[https://github.com/diegoaldarondo/Label3D/blob/master/common/database.png]]  |
-| Introducing `Label3D`: Why we built it and what it does |  Step-by-step guide to running `Label3D` | Detailed documentation on `Label3D` and its associated functions |
+| *About* | *Setup* | *Gestures* | *Documentation* |
+|:-:|:-:|:-:|:-:|
+| <img src="https://github.com/diegoaldarondo/Label3D/blob/master/common/info.png" width="30%">  | <img src="https://github.com/diegoaldarondo/Label3D/blob/master/common/tools.png" width="43%">  | <img src="https://github.com/diegoaldarondo/Label3D/blob/master/common/computer_mouse.png" width="50%"> | <img src="https://github.com/diegoaldarondo/Label3D/blob/master/common/database.png" width="28%">  |
+| Introducing `Label3D`: Why we built it and what it does |  Step-by-step guide to running `Label3D` | `Label3D` gestures and hotkeys| Detailed documentation on `Label3D` and its associated functions |
 
 
 # Questions or need help?
