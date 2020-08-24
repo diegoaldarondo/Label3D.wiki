@@ -23,5 +23,5 @@ If you would like to talk to us directly, reach out to diegoaldarondo@g.harvard.
 
 [1]: https://github.com/diegoaldarondo/Label3D/wiki/About
 [2]: https://github.com/diegoaldarondo/Label3D/wiki/Setup
-[3]: https://github.com/diegoaldarondo/Label3D/wiki/Gestures
+[3]: https://github.com/diegoaldarondo/Label3D/wiki/Gestures-and-hotkeys
 [4]: https://github.com/diegoaldarondo/Label3D/wiki/Documentation
