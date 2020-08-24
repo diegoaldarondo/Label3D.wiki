@@ -17,7 +17,6 @@
     * [checkForClickedNodes](#Label3DcheckForClickedNodesobj)
     * [checkStatus](#Label3DcheckStatusobj)
     * [clickImage](#Label3DclickImageobj--)
-    * [deleteSelectedNode](#Label3DdeleteSelectedNodeobj)
     * [exportDannce](#Label3DexportDannceobj-varargin)
     * [forceTriangulateLabeledPoints](#Label3DforceTriangulateLabeledPointsobj-cam1-joint)
     * [getAnimators](#animators--Label3DgetAnimatorsobj)
@@ -35,7 +34,6 @@
     * [reprojectPoints](#Label3DreprojectPointsobj-frame)
     * [resetAspectRatio](#Label3DresetAspectRatioobj)
     * [resetFrame](#Label3DresetFrameobj)
-    * [resetMarker](#Label3DresetMarkerobj)
     * [saveAll](#Label3DsaveAllobj)
     * [saveState](#Label3DsaveStateobj)
     * [selectNode](#Label3DselectNodeobj-val)
@@ -47,6 +45,11 @@
     * [triangulateLabeledPoints](#xyzPoints--Label3DtriangulateLabeledPointsobj-frame)
     * [triangulateView](#Label3DtriangulateViewobj)
     * [zoomOut](#Label3DzoomOutobj)
+
+* **View3D**
+    * [View3D](#obj--View3DView3Dvarargin)
+    * [getAnimators](#animators--View3DgetAnimatorsobj)
+    * [saveState](#View3DsaveStateobj)
 # Docstrings
 ## Animator.checkVisible(obj)
 ```
@@ -157,9 +160,6 @@ Animator.tileAnimators is a function.
  
  Input format 5: Load GUI file selection
     Syntax: Label3D(varargin);
- 
- 
-  User defined inputs
 ```
 
 ## Label3D.add3dPlot(obj)
@@ -206,19 +206,14 @@ Animator.tileAnimators is a function.
   Pull out clicked point coordinate in image coordinates
 ```
 
-## Label3D.deleteSelectedNode(obj)
-```
-  Delete the selected nodes if they exist
-```
-
 ## Label3D.exportDannce(obj, varargin)
 ```
  exportDannce - Export data to dannce format
  
-  Optional inputs: 
+  Optional inputs:
   basePath - Path to Dannce project folder
   file - Path to .mat Label3D save file (with or without videos)
-  cameraNames - cell array of camera names (in order) 
+  cameraNames - cell array of camera names (in order)
     Default: {'Camera1', 'Camera2', etc.}
   framesToLabel - Vector of frame numbers for each video frame.
   Syntax: labelGui.exportDannce
@@ -235,13 +230,15 @@ Label3D/forceTriangulateLabeledPoints is a function.
 
 ## animators = Label3D.getAnimators(obj)
 ```
-Label3D/getAnimators is a function.
-    animators = getAnimators(obj)
+ GETANIMATORS - return cell array of Animators
 ```
 
 ## cameraPoses = Label3D.getCameraPoses(obj)
 ```
-  Helper function to store the camera poses for triangulation
+ GETCAMERAPOSES -  Helper function to store the camera poses 
+ for triangulation
+ 
+ See also: LOADCAMPARAMS
 ```
 
 ## [camIds, jointIds] = Label3D.getLabeledJoints(obj, frame)
@@ -259,8 +256,14 @@ Label3D/getAnimators is a function.
 
 ## pos = Label3D.getPositions(obj, nViews)
 ```
-Label3D/getPositions is a function.
-    pos = getPositions(obj, nViews)
+ GETPOSITIONS - Get the axes positions of each camera view
+ 
+ 
+ Inputs: nViews - number of views
+ 
+ Syntax: obj.getPositions(views, nRows)
+ 
+ See also: POSITIONFROMNROWS
 ```
 
 ## Label3D.keyPressCallback(obj, source, eventdata)
@@ -293,8 +296,14 @@ Help for Label3D/keyPressCallback is inherited from superclass ANIMATOR
 
 ## [c, orientations, locations] = Label3D.loadcamParams(obj, camParams)
 ```
-  Helper to load in camera params into cameraParameters objects
+ LOADCAMPARAMS - Helper to load in camera params into cameraParameters objects
   and save the world positions.
+ 
+  Inputs: camParams - cell array of camera parameter structs
+ 
+  Syntax: obj.loadcamParams(camParams)
+ 
+ See also: GETCAMERAPOSES
 ```
 
 ## Label3D.plotCameras(obj)
@@ -304,8 +313,15 @@ Help for Label3D/keyPressCallback is inherited from superclass ANIMATOR
 
 ## pos = Label3D.positionFromNRows(obj, views, nRows)
 ```
-Label3D/positionFromNRows is a function.
-    pos = positionFromNRows(obj, views, nRows)
+ POSITIONFROMNROWS - Get the axes positions of each camera view
+ given a set number of rows
+ 
+ Inputs: views - number of views
+         nRows - number of rows
+ 
+ Syntax: obj.positionFromNRows(views, nRows)
+ 
+ See also: GETPOSITIONS
 ```
 
 ## Label3D.remove3dPlot(obj)
@@ -329,15 +345,13 @@ Label3D/remove3dPlot is a function.
   Reset current frame to the initial unlabeled positions.
 ```
 
-## Label3D.resetMarker(obj)
-```
-  Delete the selected nodes if they exist
-```
-
 ## Label3D.saveAll(obj)
 ```
-Label3D/saveAll is a function.
-    saveAll(obj)
+ SAVEALL - Save the labeling session and images
+ 
+ Syntax: obj.saveAll()
+ 
+ See also: SAVESTATE, EXPORTDANNCE
 ```
 
 ## Label3D.saveState(obj)
@@ -405,12 +419,35 @@ Label3D/toggleZoomIn is a function.
 
 ## Label3D.triangulateView(obj)
 ```
-Label3D/triangulateView is a function.
-    triangulateView(obj)
+ TRIANGULATEVIEW - Triangulate labeled points and zoom all
+ images around those points. 
+ 
+ Syntax: obj.triangulateView()
+ 
+ See also: ZOOMOUT
 ```
 
 ## Label3D.zoomOut(obj)
 ```
-  Zoom all images out to their maximum sizes.
+ ZOOMOUT - Zoom all images out to their maximum sizes.
+ 
+ See also: TRIANGULATEVIEW
+```
+
+## obj = View3D.View3D(varargin)
+```
+View3D/View3D is a constructor.
+```
+
+## animators = View3D.getAnimators(obj)
+```
+ GETANIMATORS - return cell array of Animators
+
+Help for View3D/getAnimators is inherited from superclass LABEL3D
+```
+
+## View3D.saveState(obj)
+```
+  Override superclass to do nothing
 ```
 
