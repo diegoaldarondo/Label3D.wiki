@@ -17,7 +17,7 @@ Depending on the details of your image acquisition, it may be necessary to **syn
 
 1. Define a set of **keypoints** in any reasonable order and name each one in a cell array of strings.
 2. Define a set of **connections** between keypoints, denoting undirected edges or **segments**. 
-3. Define the **color **of each segment from step 2 in a `nSegment x 3(4)` of RGB(A) values.
+3. Define the **color** of each segment from step 2 in a `nSegment x 3(4)` of RGB(A) values.
 
 The example below shows how to define a skeleton between three points to form a triangle with red, green, and blue edges and a transparency of .5.
 ```
