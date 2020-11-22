@@ -24,7 +24,8 @@
 ## Deletion, resetting, and setting labeled status
 **r**: reset gui to the first frame and remove Animator restrictions\
 **u**: reset the current frame to the initial marker positions\
-**backspace**: reset currently held node (first click and hold, then backspace to delete)\
+**backspace**: reset currently held node in single view (first click and hold, then backspace to delete)\
+**x**: reset currently held node in all views (first click and hold, then x to delete)\
 **l**: set all nodes in the current frame to the labeled state. (Also saves data)
 
 ## View control
@@ -37,6 +38,8 @@
 **shift+s**: Save the data
 
 ## Miscellaneous
+**ctrl+c**: copy labels from the current frame to the Label3D clipboard\
+**ctrl+v**: paste labels from the Label3D clipboard to the current frame\
 **p**: Show 3D animation plot of the triangulated points\
 **h**: print help messages for all Animators\
 **s**: print synchronization status for all Animators
